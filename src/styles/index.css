@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/* Reset basico  quita margenes y paddings por defecto del navegador */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Fuente y fondo general de la pagina */
+body { font-family: sans-serif; background: #dadbd3; color: #333; }
+
+/* Pantalla de carga mientras se comprueba la sesion */
+.app-loading {
+  height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: #00a884; color: white; font-size: 16px;
+}
+
+/* PAGINA DE LOGIN  */
+
+/* Fondo verde que ocupa toda la pantalla */
+.login-page {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: #00a884;
+}
+/* Tarjeta blanca centrada con el formulario */
+.login-card {
+  background: white; border-radius: 8px; padding: 40px 30px; width: 380px;
+  max-width: 90vw; box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+/* Titulo y subtitulo del login */
+.login-logo { text-align: center; margin-bottom: 25px; }
+.login-title { font-size: 22px; font-weight: bold; }
+.login-subtitle { font-size: 14px; color: #666; margin-top: 5px; }
+
+/* Formulario los inputs van uno debajo del otro */
+.login-form { display: flex; flex-direction: column; gap: 15px; }
+/* Etiqueta de cada campo */
+.input-group label { display: block; font-size: 13px; font-weight: bold; color: #555; margin-bottom: 5px; }
+/* Estilo de los inputs */
+.input-group input {
+  width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 5px;
+  font-size: 14px; outline: none;
+}
+/* Borde verde cuando el input esta seleccionado */
+.input-group input:focus { border-color: #00a884; }
+
+/* Mensaje de error en rojo */
+.login-error {
+  background: #fee; color: #c00; padding: 10px; border-radius: 5px;
+  font-size: 13px; border: 1px solid #fcc;
+}
+/* Mensaje de exito en verde */
+.login-success {
+  background: #efe; color: #070; padding: 10px; border-radius: 5px;
+  font-size: 13px; border: 1px solid #cfc;
+}
+
+/* Boton principal de login/registro */
+.login-btn {
+  width: 100%; padding: 12px; border: none; border-radius: 5px; font-size: 15px;
+  font-weight: bold; color: white; cursor: pointer; background: #00a884;
+}
+.login-btn:hover { background: #008c6f; }
+.login-btn:disabled { opacity: 0.6; cursor: wait; }
+
+/* Texto y boton para cambiar entre login y registro */
+.login-toggle { text-align: center; margin-top: 15px; font-size: 13px; color: #666; }
+.toggle-btn {
+  background: none; border: none; color: #00a884; font-weight: bold;
+  cursor: pointer; font-size: 13px; margin-left: 3px;
+}
+.toggle-btn:hover { text-decoration: underline; }
+
+/*  PRINCIPAL DE LA APP  */
+
+/* Contenedor que centra todo en la pantalla */
+.app-container {
+  height: 100vh; background: #dadbd3; display: flex; align-items: center;
+  justify-content: center; overflow: hidden;
+}
+/* Barra verde de arriba como en WhatsApp real */
+.green-banner {
+  position: fixed; top: 0; left: 0; width: 100%; height: 127px;
+  background: #00a884; z-index: 0;
+}
+/* Contenedor principal con el sidebar y el chat lado a lado */
+.main-layout {
+  display: flex; width: 95%; max-width: 1200px; height: 90vh;
+  background: white; position: relative; z-index: 1;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.15);
+}
+
+/* SIDEBAR */
+
+/* Columna izquierda con ancho fijo */
+.sidebar {
+  width: 350px; min-width: 350px; border-right: 1px solid #ddd;
+  display: flex; flex-direction: column; background: white;
+}
+/* Cabecera del sidebar con nombre y boton salir */
+.sidebar-header {
+  background: #ededed; padding: 10px 16px; height: 55px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.user-name-header { font-size: 15px; font-weight: bold; }
+/* Boton de cerrar sesion */
+.logout-btn {
+  background: none; border: 1px solid #ccc; padding: 5px 12px; border-radius: 4px;
+  font-size: 12px; cursor: pointer; color: #666;
+}
+.logout-btn:hover { background: #f5f5f5; }
+
+/* Buscador de contactos */
+.search-container { padding: 8px 10px; background: #f6f6f6; }
+.search-container input {
+  width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 5px;
+  font-size: 13px; outline: none;
+}
+.search-container input:focus { border-color: #00a884; }
+
+/* Lista scrolleable de contactos */
+.list { flex: 1; overflow-y: auto; }
+/* Cada contacto es una fila clickeable */
+.item {
+  display: flex; align-items: center; padding: 12px 16px;
+  cursor: pointer; border-bottom: 1px solid #f2f2f2;
+}
+.item:hover { background: #f5f5f5; }
+/* Circulo gris con la inicial del contacto */
+.pic-placeholder {
+  width: 45px; height: 45px; border-radius: 50%; margin-right: 12px;
+  background: #ccc; display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: bold; font-size: 18px; flex-shrink: 0;
+}
+/* Nombre y ultimo mensaje del contacto */
+.text-content { flex: 1; min-width: 0; }
+.text-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+.text-header h4 { font-size: 15px; font-weight: 500; }
+.time { font-size: 12px; color: #999; }
+/* El ultimo mensaje se corta con ... si es muy largo */
+.last-msg { font-size: 13px; color: #999; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Textos de carga y sin contactos */
+.loading-contacts, .no-contacts {
+  padding: 40px 20px; text-align: center; color: #999; font-size: 14px;
+}
+
+/*  VENTANA DE CHAT */
+
+/* Ocupa todo el espacio restante a la derecha */
+.chat-window { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+/* Cabecera del chat con nombre del contacto */
+.chat-header {
+  background: #ededed; padding: 10px 16px; height: 55px;
+  display: flex; align-items: center; border-bottom: 1px solid #ddd;
+}
+.chat-info { display: flex; align-items: center; gap: 10px; }
+/* Mini avatar en la cabecera del chat */
+.avatar-mini {
+  width: 40px; height: 40px; border-radius: 50%; background: #ccc;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: bold; font-size: 16px;
+}
+.chat-details h3 { font-size: 15px; font-weight: 500; }
+.status { font-size: 12px; color: #999; }
+
+/* Area donde se muestran los mensajes */
+.messages-area {
+  flex: 1; overflow-y: auto; padding: 20px 40px; display: flex; flex-direction: column;
+  background: #efe7dd;
+}
+/* Burbuja de cada mensaje */
+.message-bubble {
+  max-width: 60%; padding: 8px 12px; border-radius: 7px; margin-bottom: 4px;
+  font-size: 14px; line-height: 1.4; box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+}
+/* Mensaje mio - verde y alineado a la derecha */
+.message-bubble.mio { align-self: flex-end; background: #dcf8c6; }
+/* Mensaje del otro - blanco y alineado a la izquierda */
+.message-bubble.tuyo { align-self: flex-start; background: #fff; }
+.message-text { word-wrap: break-word; }
+/* Hora del mensaje, pequena y a la derecha */
+.message-time { font-size: 11px; color: #999; margin-left: 8px; float: right; margin-top: 3px; }
+
+/* Textos de carga y chat vacio */
+.loading-messages, .empty-chat {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; color: #999; text-align: center;
+}
+.empty-chat small { font-size: 12px; margin-top: 4px; }
+
+/* Barra inferior para escribir mensajes */
+.chat-footer {
+  background: #f0f0f0; padding: 8px 12px; display: flex; align-items: center; gap: 8px;
+}
+/* Input de texto para escribir el mensaje */
+.chat-footer input {
+  flex: 1; padding: 9px 14px; border: 1px solid #ddd; border-radius: 20px;
+  font-size: 14px; outline: none;
+}
+.chat-footer input:focus { border-color: #00a884; }
+/* Boton de enviar */
+.send-btn {
+  background: #00a884; color: white; border: none; padding: 8px 18px;
+  border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer;
+}
+.send-btn:hover { background: #008c6f; }
+
+/* ESTADO VACIO */
+.empty-state {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #f8f9fa; border-bottom: 4px solid #00a884;
+}
+.empty-state h1 { font-size: 24px; font-weight: 300; color: #555; margin-bottom: 10px; }
+.empty-state p { font-size: 14px; color: #999; }
